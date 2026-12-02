@@ -14,7 +14,7 @@ def dist(prog):
 
 
 def rearrange(p):
-    return "".join(sorted(p, key=lambda c: "rvbgyo".index(c)))
+    return "".join(sorted(p, key="rvbgyo".index))
 
 
 prog = open("inputs/2").read().strip()
