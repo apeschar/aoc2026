@@ -1,16 +1,22 @@
 from itertools import cycle
 
-road = cycle("roygbv")
-prog = input()
 
-dist = 0
+def dist(prog):
+    road = cycle("roygbv")
+    next(road)
+    dist = 0
+    for w in prog:
+        while True:
+            dist += 1
+            if next(road) == w:
+                break
+    return dist
 
-next(road)
 
-for w in prog:
-    while True:
-        dist += 1
-        if next(road) == w:
-            break
+def rearrange(p):
+    return "".join(sorted(p, key=lambda c: "rvbgyo".index(c)))
 
-print(dist)
+
+prog = open("inputs/2").read().strip()
+print("part 1:", dist(prog))
+print("part 2:", dist(rearrange(prog)))
