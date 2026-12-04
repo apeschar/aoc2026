@@ -31,4 +31,6 @@ for n, b in test_cases:
 
 assert sum(min_instr(b) for _, b in test_cases) == 16
 
-print(sum(min_instr(l) for l in (l.strip() for l in open("inputs/4") if l.strip())))
+bs = [l.strip() for l in open("inputs/4") if l.strip()]
+print(sum(min_instr(l) for l in bs))
+print(min_instr("".join(bs)))
