@@ -43,8 +43,6 @@ def reachable_numbers(btns):
             n = i(n)
             s.append(n)
         r.add(n)
-        if n == 131:
-            print(s, p)
     return r
 
 
