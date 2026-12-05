@@ -48,6 +48,26 @@ def reachable_numbers(btns):
     return r
 
 
+def reachable_numbers2(btns):
+    ops = list(decode_ops(btns))
+    r = set()
+    n = {0}
+
+    while n:
+        n, xs = set(), n
+        for x in xs:
+            r.add(x)
+            for o in ops:
+                y = o(x)
+                if y == x or y > 9999:
+                    continue
+                if y in r:
+                    continue
+                n.add(y)
+
+    return r
+
+
 ops = list(decode_ops("[9] [*9] [/2] [1->9] [oct] [bksp]"))
 
 assert ops[0](0) == 9
@@ -89,5 +109,7 @@ assert ns == {
     999,
 }
 assert sum(ns) == 4268
+assert sum(reachable_numbers2("[9] [*9] [/2] [1->9] [oct] [bksp]")) == 35332647
 
 print("part 1:", sum(reachable_numbers(open("inputs/5").read())))
+print("part 2:", sum(reachable_numbers2(open("inputs/5").read())))
